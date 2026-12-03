@@ -448,11 +448,12 @@ class PrismKeyService :
         // (never the decor view itself while blur is on: it carries the blur layer)
         var v: android.view.ViewParent? = composeView?.parent
         while (v is View) {
-            if (!(blurOn && v === win.decorView)) {
-                v.setBackgroundColor(Color.TRANSPARENT)
+            val cur: View = v
+            if (!(blurOn && cur === win.decorView)) {
+                cur.setBackgroundColor(Color.TRANSPARENT)
             }
-            v.elevation = 0f
-            v = v.parent
+            cur.elevation = 0f
+            v = cur.getParent()
         }
     }
 
